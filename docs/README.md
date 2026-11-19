@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1119.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611190-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611190-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611190-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosFees.BusinessLogic / HosFees] Bổ sung cơ chế làm sạch lý do thu viện phí và đồng bộ ký tự phân cách các loại chi phí thành dấu chấm phẩy (;).
+- 🐛: [HosFees.BusinessLogic / HosFees] Sửa lỗi phần mềm lấy sai lý do thu bệnh nhân thu tiền vận chuyển khi chuyển từ bệnh nhân trước sang bệnh nhân BHYT chỉ trả tiền vận chuyển.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1101
+- 📗: Không thay đổi cấu trúc bảng CSDL (sử dụng trường kho = 'CV' trong current.dmcls và current.chidinhcls).
+- 📕: Menu Viện phí -> Thu phí nội trú / Thu phí ngoại trú: Lập chứng từ thu phí hiển thị đúng lý do thu của bệnh nhân, không còn bị ghép nối nội dung thu của bệnh nhân trước.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1101/debug-image-fees-cphibenhnhan-lydothu-vanchuyen.png)
+![](https://i.vgy.me/tNLHsu.png)
+
 ## [v.3.26.1109.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611090-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611090-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611090-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Cập nhật DLL liên quan: HosFees (sửa lỗi NullReferenceException tại SetEmailTuDong khi lập phiếu thu bệnh án ngoại trú)
 - ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1082
