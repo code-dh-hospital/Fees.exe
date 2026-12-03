@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosFees] Bổ sung tham số `tamungtuin_lienin` (`pLienIn`) cho Phiếu Tạm ứng tự in và bổ sung `pPhatSinh`, `pTamUng`, `pConDu` cho Phiếu Hoàn ứng tự in.
+- 🐛: [HosFees] Khắc phục lỗi `kointructiep.TUvaHU = 1` bỏ qua `solientamung` khiến phiếu tạm ứng chỉ in 1 tờ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1079 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/473
+- 📗: Đăng ký tham số `tamungtuin_lienin` trong `current.system` (module `5`).
+- 📕: Xem chi tiết hướng dẫn thiết kế trang in và cấu hình tham số tại [Mo-ta-bo-sung-lien-in-tam-ung-va-cong-no-hoan-ung-issue-1079.md](../../Mo-ta-he-thong/FEES/Mo-ta-bo-sung-lien-in-tam-ung-va-cong-no-hoan-ung-issue-1079.md).
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1079/debug-image-fees-frmtamung-lienin-va-congno.jpg)
+
 ## [v.3.26.1130.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32611300-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Hỗ trợ cấu hình MisaWeb 3 tab (`Cấu hình kết nối`, `Viện phí`, `Nhà thuốc`) tách riêng Mã số thuế Nhà thuốc (`taxcode_nhathuoc`), chọn loại hóa đơn sử dụng (`HoaDonBanHang` / `MayTinhTien`) theo từng phân hệ và tự động truyền tham số `invoiceCalcu=true|false` khi Xem / Tải hóa đơn điện tử (`/invoice/Download`) từ Viện phí (`nhathuoc = 0`) hoặc Nhà thuốc (`nhathuoc = 1`).
 - 🐛: Khắc phục tình trạng lỗi `InvoiceNotExist` / thiếu tham số `invoiceCalcu=true` khi xem hoặc tải hóa đơn điện tử Máy tính tiền (MTT) phát hành tại Nhà thuốc qua API MISA MeInvoice Web.
