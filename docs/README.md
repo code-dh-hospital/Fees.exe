@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL: DH.PublicCLS] Đóng gói lại `Fees.exe` với hotfix N1–N3 của `DH.PublicCLS` (YEUCAU #1081): sửa tên cột ngày `ngaygio`/`ngaykcb` khi fallback chẩn đoán từ `qtdieutri`/`khambenh`, chuẩn hóa kiểm tra hóa đơn tách theo `hdthudichvu = 1/2/3/4` + `dichvu`, và dùng `RIGHT(..., LENGTH(:key) + 1) = '_' || :key` khi đối soát `soctvpcl`.
+- 🐛: Khắc phục 3 điểm tái kiểm toán N1, N2, N3 trên luồng thu/sửa/hủy viện phí gửi PACS.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi DDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: Đảm bảo thu viện phí tại bệnh viện dùng `hdthudichvu = 1` hoặc `2` gửi PACS ngay khi thu đủ trên phiếu chính.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-publiccls-pacs-afterpayment-matrix.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL: DH.PublicCLS, HosFees.DataAccess, OTH.Adapter] Cập nhật `Fees.exe` với toàn bộ bản sửa sau review YEUCAU #1081: bỏ cột `ghichu` không tồn tại trên `chidinhcls` & bổ sung chẩn đoán phụ/cờ cấp cứu/`ParaClinReqCode` chuẩn EMR khi gửi từ Fees; kiểm tra đủ điều kiện trên hóa đơn tách (`hdthudichvu != 0`) ở cả chiều gửi & hủy; hỗ trợ `soctvpcl` và lọc CĐHA/TDCN qua `dmloaicls`; loại bỏ race condition `CanLamSang.Delete`/`Update` legacy; truyền `CmdPgSQL.conn` cho luồng QR.
 - 🐛: Khắc phục các điểm review C1–C4, H1, H3, H4, M1–M3, M5 của luồng gửi/hủy PACS sau thu viện phí.
