@@ -6,6 +6,20 @@
 
 #
 
+## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật và phát hành đồng bộ `Fees.exe` cùng các bản vá QĐ 3556/4750 (`OTH.Entity`, `OTH.Adapter`, `HosFees.BusinessLogic`).
+- 🐛: Khắc phục thiếu bản build mới cho `Fees.exe` sau khi cập nhật `HosFees.BusinessLogic` và cụm sửa lỗi QĐ 3556/4750.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57096 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới trên phân hệ Thu phí. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Viện phí -> Thu phí nội trú / Xuất bảng kê QĐ 3556 sử dụng đồng bộ DLL mới nhất.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-fees-frmthuphinoitru-cantru6tlcs.jpg)
+- ✨: [HosFees] Bổ sung tham số `tamungtuin_lienin` (`pLienIn`) cho Phiếu Tạm ứng tự in và bổ sung `pPhatSinh`, `pTamUng`, `pConDu` cho Phiếu Hoàn ứng tự in.
+- 🐛: [HosFees] Khắc phục lỗi `kointructiep.TUvaHU = 1` bỏ qua `solientamung` khiến phiếu tạm ứng chỉ in 1 tờ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1079 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/473
+- 📗: Đăng ký tham số `tamungtuin_lienin` trong `current.system` (module `5`).
+- 📕: Xem chi tiết hướng dẫn thiết kế trang in và cấu hình tham số tại [Mo-ta-bo-sung-lien-in-tam-ung-va-cong-no-hoan-ung-issue-1079.md](../../Mo-ta-he-thong/FEES/Mo-ta-bo-sung-lien-in-tam-ung-va-cong-no-hoan-ung-issue-1079.md).
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1079/debug-image-fees-frmtamung-lienin-va-congno.jpg)
+
 ## [v.3.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612042-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL: DH.PublicCLS] Đóng gói lại `Fees.exe` với hotfix N1–N3 của `DH.PublicCLS` (YEUCAU #1081): sửa tên cột ngày `ngaygio`/`ngaykcb` khi fallback chẩn đoán từ `qtdieutri`/`khambenh`, chuẩn hóa kiểm tra hóa đơn tách theo `hdthudichvu = 1/2/3/4` + `dichvu`, và dùng `RIGHT(..., LENGTH(:key) + 1) = '_' || :key` khi đối soát `soctvpcl`.
 - 🐛: Khắc phục 3 điểm tái kiểm toán N1, N2, N3 trên luồng thu/sửa/hủy viện phí gửi PACS.
