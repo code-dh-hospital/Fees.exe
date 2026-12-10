@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1210.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612101-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612101-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612101-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosFees] Phân hoạch bộ lọc biên lai (`ThemDV_2_0_NoDV`, `ChinhDV_2_0_NoDV`) và hóa đơn dịch vụ (`ChinhDV_2_0_DV`) theo đối tượng `rdBHYT.Checked` trên `FrmCPhiBenhNhan` khi cấu hình `hdthudichvu = 2`, `hdthudichvutp = 0`.
+- 🐛: [HosFees] Sửa lỗi cộng đúp chi phí thu phí (`dtbhyt NOT IN (1,2)`) vào cả Hóa đơn và Biên lai khi thu tiền bệnh nhân nội trú BHYT (`ptthu > 0`), làm sai `Tổng PS`, `Còn nợ` và chặn chức năng `Hoàn ứng`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1128
+- 📗: Không thay đổi DDL/DML CSDL. Thực hiện theo mô tả [SỬA LỖI TÍNH SAI TỔNG PHÁT SINH THU TIỀN NỘI TRÚ BHYT CHẾ ĐỘ HDTHUDICHVU = 2](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-sua-loi-tinh-sai-tong-phat-sinh-thu-tien-noi-tru-bhyt-hdthudichvu-2.md)
+- 📕: Áp dụng khi thu tiền nội trú BHYT trên `Fees.exe` với cấu hình `hdthudichvu = 2`, `hdthudichvutp = 0` (không cần cấu hình bổ sung).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1128/debug-image-fees-frmcphibenhnhan-tongps-noitru-direct.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1128/debug-image-fees-frmmain-thuphinoitru-fullflow.jpg)
+
 ## [v.3.26.1210.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612100-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612100-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612100-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Adapter] Hoàn thiện dữ liệu JSON hóa đơn điện tử VAT M-Invoice cho phiếu thu Nhà thuốc (cấu hình Chi tiết hàng hóa với VAT chung / VAT danh mục thuốc) và tổng tiền trước thuế ở phần header hóa đơn.
 - 🐛: [OTH.Adapter] Sửa lỗi khi lập hóa đơn VAT M-Invoice phiếu nhà thuốc chi tiết: điều chỉnh `stt_rec0` bắt đầu từ `1` (thay vì `0`) và bổ sung đầy đủ `details.data[*].inv_TotalAmountWithoutVat`, `details.data[*].inv_vatAmount`, `data[*].inv_TotalAmountWithoutVat`, `data[*].inv_vatAmount` (thay vì `0`) để bản thể hiện hóa đơn hiển thị đúng cột STT và cột Thành tiền.
