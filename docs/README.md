@@ -6,6 +6,23 @@
 
 #
 
+## [v.3.26.1212.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612120-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612120-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612120-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Fees/Hddt] Hỗ trợ đồng bộ HĐĐT Misa hỗn hợp DLL (API v3) + Web (meInvoice) 2 chiều giữa Viện phí và Nhà thuốc theo Phương án 2 (`OTH.Entity` + `OTH.Adapter` + `OTH.XForms`), bảo toàn 100% khách hàng cũ (`TheoCauHinhChung = 0`) và ẩn hoàn toàn cụm cấu hình Misa với bệnh viện dùng nhà cung cấp khác; bổ sung nút `Kiểm tra kết nối` Misa Web và nhãn trạng thái hỗn hợp `Misa: VP [DLL] | NT [Web]` trên `XFrmSync`.
+- 🐛: Vá lỗi fallback `urlPortal` Nhà thuốc, lỗi `PassCode` ký số riêng Nhà thuốc, rẽ nhánh `DeleteInv` cho Misa Web, tách cờ MTT giữa chế độ hỗn hợp và Misa Web cũ, nạp lại cấu hình tức thì sau khi lưu và che kín mật khẩu/`ClientSecret` trên giao diện & log diff.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1113
+- 📗: Không thay đổi DDL (`0` DDL runtime); mở rộng tương thích ngược JSON `current.coderun` (`code = 'hddt_allhisoption'`). Đặc tả DH-02: [Mo-ta-fees-misa-hddt-hon-hop-dll-web-1113.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-fees-misa-hddt-hon-hop-dll-web-1113.md).
+- 📕: Phân hệ Viện phí `Fees` → Menu `Hóa đơn điện tử` → `Cấu hình tham số` (`XFrmHisOption`) & `Đồng bộ hóa đơn cuối ngày` (`XFrmSync`). Bằng chứng E2E thực tế:
+  - ![Phát hành VP qua Misa DLL](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-misc/debug-image-fees-xfrmsync-phat-hanh-vp-misa-dll-1113.png)
+  - ![Phát hành NT MTT qua Misa Web](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-misc/debug-image-fees-xfrmsync-phat-hanh-nt-misa-web-mtt-1113.png)
+
+<div align="center">
+
+# Nhật ký thay đổi</div>
+
+<div align="center" style="font-size:xx-small">(✨: Tính năng, chức năng mới. 🐛: Chỉnh lỗi. ☑: Giải quyết công việc, issue) </div>
+
+#
+
 ## [v.3.26.1211.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612110-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612110-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612110-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Adapter, OTH.PAY.ViettinBank.Admin] Bổ sung chức năng `Kiểm tra giao dịch bị sót` từ Firebase `dh01` và đưa lại vào bảng kê `pay.exchanges` ngay trên màn hình `Quản lý giao dịch Viettinbank` (`XFrmExchanges`), hỗ trợ cấu hình Zero-Config qua `current.coderun['qrcode_dh01']` (chỉ Admin), đối soát batch 0 N+1 theo 3 nhóm màu sắc, đồng bộ chống trùng và tự động cập nhật biên lai `current.thuchi` bị sót.
 - 🐛: [OTH.Adapter, OTH.PAY.ViettinBank.Admin] Tối ưu truy vấn `GetExchangesReports` sang range SARGable trên cột `ngay` (khử `CAST(ngay AS DATE)`) và chuẩn hóa khóa `pan` trong `GroupBy` tab `Tổng hợp theo bệnh nhân` trên `XFrmExchanges`.
