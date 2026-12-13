@@ -6,6 +6,23 @@
 
 #
 
+## [v.3.26.1213.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612132-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612132-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612132-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Fees] Đồng bộ bản phát hành `Fees.exe` tích hợp tùy chọn cấu hình mới `optionOnModuleFees` (`v_VPNhaThuoc_LocBenhNhanChiPhi`: `0 - Mặc định (như hiện tại)` / `1 - Chỉ lấy danh sách bệnh nhân và chi phí thuộc nhà thuốc`) từ các thư viện `OTH.Entity`, `OTH.Adapter`, `OTH.XForms.v.1.0`, `HosFees.DataAccess` và `HosFees` cho máy trạm Viện phí nhà thuốc (`cauhinhmay.vpnhathuoc = 1`).
+- 🐛: Khắc phục 4 bất cập khi bật tùy chọn mới (loại bỏ BN không có chi phí nhà thuốc, phân loại đúng toa bán lẻ `xbl` và ngoại trú `xbb` theo `current.pshdxn`, hiển thị đầy đủ BN `BHYT, Trẻ em` có `psphaitra = 0`), bảo toàn 100% logic mặc định và công thức tính chi phí.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1074
+- 📗: Không thay đổi DDL/DML CSDL (0 DDL runtime, lưu JSON trong `current.coderun` mã `optionOnModuleFees`). Tài liệu đặc tả DH-02: [Mo-ta-yeucau-1074-option-vpnhathuoc-loc-benh-nhan-chi-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-yeucau-1074-option-vpnhathuoc-loc-benh-nhan-chi-phi.md)
+- 📕: Mở cấu hình tại `Fees` → Menu **Tiện ích** → **Cấu hình tham số** (`XFrmOptionFees`) → Tab **Cấu hình chung**; kiểm chứng E2E thực tế A/B và `EXPLAIN (ANALYZE, BUFFERS)` 0 Seq Scan.
+### So sánh trực quan Trước / Sau (Bên trái: Mặc định = 0 | Bên phải: Option mới = 1)
+![So sánh 1 — Radio Chưa thu (Thu phí)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1074/202612130350-e2e-1074-compare-1-chuathu.png)
+![So sánh 2 — Radio Đã thu (Thu phí)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1074/202612130350-e2e-1074-compare-2-dathu.png)
+![So sánh 3 — Đối chiếu tính toán chi phí khớp 100%](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1074/202612130350-e2e-1074-compare-3-chiphi.png)
+### Hình ảnh chi tiết cấu hình & kiểm chứng BHYT / Ngoại trú
+![Cấu hình XFrmOptionFees — Giá trị 0 Mặc định](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1074/202612130350-e2e-1074-a0-option-macdinh.png)
+![Cấu hình XFrmOptionFees — Giá trị 1 Chỉ lấy danh sách BN và chi phí thuộc nhà thuốc](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1074/202612130350-e2e-1074-b0-option-chinhathuoc.png)
+![BHYT Đã thu — Hiển thị đầy đủ BN BHYT có psphaitra = 0](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1074/202612130350-e2e-1074-b3-bhyt-dathu-2911-option1.png)
+![Ngoại trú Thu phí Chưa thu — Hiển thị đúng BN dk.dathu = 1 chưa đóng thuốc NT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1074/202612130350-e2e-1074-b4-ngay28-chuathu-option1.png)
+![Ngoại trú BHYT Chưa thu — Hiển thị đầy đủ BN BHYT psphaitra = 0 và dk.dathu = 1](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1074/202612130350-e2e-1074-b5-ngay28-bhyt-chuathu-option1.png)
+
 ## [v.3.26.1213.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612131-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612131-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612131-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đóng gói bản cập nhật tích hợp chữ ký số Viettel MySign (`loai = 1`) và hỗ trợ chạy song song đa nhà cung cấp (SoftDream `loai = 0` + Viettel MySign `loai = 1`) cho phân hệ Viện phí (`Fees`, tích hợp `DH.ChuKySo v.24.26.1213.0` cho ký số XML BHXH 130 / Check-in / CT07).
 - 🐛: Nâng timeout ký XML BHXH lên `120s` và đảm bảo XML ký bằng Viettel MySign (`XMLDSig`) hợp lệ 100% khi xác thực `.NET SignedXml`.
