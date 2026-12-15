@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1215.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612152-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612152-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612152-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosFees] Bổ sung kiểm tra `RowType.Record`, gán trực tiếp từ lưới, bảo vệ `RefeshBN` bằng `RowCount > 0` + fallback `CurrencyManager` và bọc khóa `bLoadCPhi = false` chống re-entry `SelectionChanged` trong `InitBenhNhan()`, return sớm khi `RowCount == 0` trong `click_BenhNhan()` và loại bỏ gọi lặp tại `FrmCPhiBenhNhan_Load` / `btnLamTuoi`.
+- 🐛: [HosFees] Khắc phục triệt để nguy cơ re-entry khi `RefeshBN` đổi cột `tuyen` và tránh query DB lặp lại khi mở form / làm tươi.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1128
+- 📗: Không thay đổi DDL/DML CSDL. Thực hiện theo mô tả [SỬA LỖI TÍNH SAI TỔNG PHÁT SINH THU TIỀN NỘI TRÚ BHYT CHẾ ĐỘ HDTHUDICHVU = 2](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-sua-loi-tinh-sai-tong-phat-sinh-thu-tien-noi-tru-bhyt-hdthudichvu-2.md)
+- 📕: Áp dụng trực tiếp khi mở `Thu phí nội trú` và `Làm tươi` trên `Fees.exe` (không cần cấu hình bổ sung).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1128/debug-image-fees-frmcphibenhnhan-load-bn-dau-tien.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1128/debug-image-fees-frmmain-thuphinoitru-fullflow.jpg)
+
 ## [v.3.26.1215.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612151-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612151-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612151-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosFees] Bỏ điều kiện thừa `SelectedItems.Count > 0` và mở rộng đồng bộ lưới–textbox trong `InitBenhNhan()` trên `FrmCPhiBenhNhan` để tự động nạp `ptthu`, `tuyen` cho bệnh nhân đầu tiên khi vào form hoặc đổi bộ lọc radio.
 - 🐛: [HosFees] Sửa lỗi không load chi phí đồng chi trả (`ptthu = 0%`) và thiếu thông tin tuyến cho bệnh nhân đầu tiên trên `Thu phí nội trú` khi chuyển bộ lọc `Thu phí` sang `BHYT, Trẻ em` mà chưa click dòng trên `dgBenhNhan`.
