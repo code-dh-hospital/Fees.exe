@@ -6,6 +6,28 @@
 
 #
 
+## [v.3.26.1220.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Fees thu bù theo NĐ 188 khi tổng chi phí BHYT cả đợt đạt hoặc vượt 15% lương cơ sở. Ví dụ 25.300 + 227.038 = 252.338đ, gồm 5.060đ thu bù.
+- 🐛: Khắc phục thu thiếu khi tách phiếu. Ẩn nhãn đỏ và link `Chi tiết` khi không phát sinh thu bù. Dùng XMsg để chặn lưu chỉnh phiếu có chênh lệch âm.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1135
+- 📗: Zero-DDL. [Mô tả thu bù NĐ 188](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-thu-bu-ND188.md)
+- 📕: XML1/2/3 khớp 252.338,40đ trước làm tròn. QA cần kiểm thêm PDF 01/KBCB do dh-his-bridge#177.
+![Trước sửa • Thu gộp](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201218-687_debug-image-fees-frmcpbnhan-truoc-gop.png)
+![Trước sửa • Phiếu đầu](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201218-688_debug-image-fees-frmcpbnhan-truoc-lan1.png)
+![Trước sửa • Phiếu sau thiếu 5.060đ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201218-689_debug-image-fees-frmcpbnhan-truoc-lan2.png)
+![Trước sửa • Dịch vụ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201218-690_debug-image-fees-frmcpbnhan-truoc-dichvu.png)
+![Trước sửa • V26](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1135/202612201218-691_debug-image-fees-frmcpbnhan-truoc-v26.png)
+![Sau sửa • Dịch vụ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201233-699_debug-image-fees-frmcpbnhan-final-dichvu.png)
+![Sau sửa • Thu gộp](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201233-700_debug-image-fees-frmcpbnhan-final-gop.png)
+![Sau sửa • Phiếu đầu](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201233-701_debug-image-fees-frmcpbnhan-final-lan1.png)
+![Sau sửa • Phiếu sau gồm thu bù](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201233-702_debug-image-fees-frmcpbnhan-final-lan2.png)
+![Chi tiết các phiếu](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1135/202612201233-705_debug-image-fees-frmcpbnhan-final-v26.png)
+![Chặn lưu chỉnh âm](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1135/202612201233-703_debug-image-fees-frmcpbnhan-final-chitiet.png)
+![Sau sửa • V26](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1135/202612201233-704_debug-image-fees-frmcpbnhan-final-chinh.png)
+![XML1 • Tổng hợp](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201625-707_debug-image-admin-xml-xml1-178.png)
+![XML2 • Thuốc](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201625-708_debug-image-admin-xml-xml2-178.png)
+![XML3 • Dịch vụ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1135/202612201625-709_debug-image-admin-xml-xml3-178.png)
+
 ## [v.3.26.1217.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612173-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612173-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612173-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosFees.DataAccess, HosFees.BusinessLogic] Tính mức cùng chi trả theo tổng BHYT toàn đợt khám khi thu thêm.
 - 🐛: [HosFees.DataAccess, HosFees.BusinessLogic] Thu phí ngoại trú BN trái tuyến tính sai 50% dù toàn đợt đã vượt 15% lương cơ sở.
