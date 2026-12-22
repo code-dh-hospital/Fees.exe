@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1222.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612220-NasDHSolutions.json)</sup></sup></sub>
+﻿- 🐛: Đồng bộ logic xác định MA_DOITUONG_KCB theo QĐ 3276/QĐ-BYT từ OTH.Adapter (XML4750_MA_DOITUONG_KCB_QD3276): thêm Guard không BHYT (trừ thẻ tạm 	hetam = 1), đưa 10 và nhóm không phải tự đến (1.2 -> 1.1 -> 1.3 -> 1.4 -> 1.5 -> 1.7) lên trước nhóm tự đến (1.16/1.17 -> 1.13/1.14/1.18 -> 1.11 -> 1.12 -> 1.15 -> 3.6 -> 3.2 -> 3.3), dùng IsNoiTruThuc() cho 1.15/3.6/3.2, và cache in-memory 5 tham số current.system.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
+- 📗: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD4570/ma_doituong_kcb_qd3276.md
+- 📕: Đối soát E2E trên 192.168.50.79:5433 / db_vienydhdt_122026 & 192.168.50.79:5438 / an_omon_full_07122026 (0% PII):
+  - ![Bảng kê 01/KBCB Trước (1.17) vs Sau (1.1)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220235-477_debug-image-bangke-01kbcb-truoc-vs-sau-1143.png)
+  - ![XML3176 Case 2, 3, 4, 5c](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220236-482_debug-image-xml4750-case2-3-4-5c-1143.png)
+  - ![XML3176 Case 5a Không BHYT -> 9](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220303-483_capture_qa-adm-5a_1797908590661.png)
+  - ![XML3176 Case 5b Cấp cứu & Hồi quy cấp 2 Ô Môn](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220349-486_debug-image-xml4750-omon-case5b-cap2-1143.png)
+
 ## [v.3.26.1220.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612200-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Fees thu bù theo NĐ 188 khi tổng chi phí BHYT cả đợt đạt hoặc vượt 15% lương cơ sở. Ví dụ 25.300 + 227.038 = 252.338đ, gồm 5.060đ thu bù.
 - 🐛: Khắc phục thu thiếu khi tách phiếu. Ẩn nhãn đỏ và link `Chi tiết` khi không phát sinh thu bù. Dùng XMsg để chặn lưu chỉnh phiếu có chênh lệch âm.
