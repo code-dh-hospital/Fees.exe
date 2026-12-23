@@ -6,6 +6,20 @@
 
 #
 
+## [v.3.26.1223.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612231-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612231-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612231-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ hóa đơn điện tử tách chi tiết hàng hóa: gom dòng CLS/Thuốc trùng mã theo đơn giá hiệu lực ở Đồng bộ cuối ngày & Hóa đơn thay thế; hỗ trợ chi tiết BHYT có chênh lệch dịch vụ (`V_UseDetailInvoiceBHYTChenhLech`).
+- 🐛: Khắc phục gom nhầm nhiều dòng trùng mã ở Đồng bộ cuối ngày, thiếu `return` ở `SendHddt.cs`, thiếu `PrepareDetailInvoice` ở `Vnpt/XFrmSync.cs` và lỗi tổng kiểm tra ở các converter HĐĐT.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1150
+- 📗: Zero-DDL; sử dụng `current.coderun` (`hddt_allhisoption`).
+- 📕: Thực hiện theo mô tả [Đồng bộ HĐĐT tách chi tiết hàng hóa](../../Mo-ta-he-thong/FEES/Mo-ta-dong-bo-hddt-tach-chi-tiet-hang-hoa.md).
+![E2E Summary](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230643-278_debug-image-fees-yeucau1150-e2e-summary.png)
+![Case 1 XFrmHisOption TẮT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230420-259_debug-image-fees-xfrmhisoption-bhytchenhlech.png)
+![Case 1 XFrmSync TẮT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230641-273_debug-image-fees-xfrmsync-case1-bhytchenhlech-tat.png)
+![Case 1 Chi tiết TẮT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230641-274_debug-image-fees-xfrmsync-case1-chitiet-tat.png)
+![Case 2 XFrmHisOption BẬT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230642-275_debug-image-fees-xfrmhisoption-case2-bat.png)
+![Case 2 XFrmSync 49,00275/12](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230642-276_debug-image-fees-xfrmsync-case2-4900275-chitiet.png)
+![Case 2 Hóa đơn thay thế 49..00626/12](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1150/202612230643-277_debug-image-fees-xfrmsync-case2-thaythe-4900626.png)
+
 ## [v.3.26.1223.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612230-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612230-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612230-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` (`v.1.26.1223.0`): chuẩn hóa thứ tự xác định `MA_DOITUONG_KCB` theo QĐ 3276/QĐ-BYT (`XML4750_MA_DOITUONG_KCB_QD3276()`), bổ sung Guard không BHYT, tối ưu cache `Common.HisObj.Dmdoituong` & static cache `current.system` (TTL 60s), và xử lý các edge case theo chỉ đạo #67483.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
