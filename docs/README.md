@@ -6,6 +6,22 @@
 
 #
 
+## [v.3.26.1224.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612241-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612241-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612241-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Triển khai tự động lấy đầy đủ thông tin xuất hóa đơn (Tên Cty, Địa chỉ Cty, MST) khi nhấn thêm phiếu thu tại `Fees` (`FrmCPhiBenhNhan`, `FrmChiDinhTuDo`, `FrmCanLamSang`) và `Printer` (`XFrmVPNhaThuoc`), kèm tùy chọn bật/tắt trên `XFrmOptionFees` (mặc định TẮT) và `DevExpress FlyoutPanel` cảnh báo Tiếp nhận / trường còn thiếu.
+- 🐛: Vá nút `Mst,ĐV,NCT` (`GetInfoRowBenhnhan` bỏ `catch { }` và bổ sung `mstnoict` vào `FrmCPhiBenhNhan.resx` + 4 adapter `HosFees.DataAccess`), vá bug validate `QHNS` trên `XFrmVPNhaThuoc.cs`, chặn copy nhầm địa chỉ bán lẻ và bảo toàn `diachi <= 250` ký tự.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/243
+- 📗: Zero-DDL; cột `dmbenhnhan.mstnoict` đã có sẵn; option lưu `current.coderun` (`optionOnModuleFees`); truy vấn `current.thuchi` tham số hóa `ORDER BY ngayct DESC LIMIT 1`.
+- 📕: Thực hiện theo mô tả [Tự động lấy thông tin xuất hóa đơn khi lập phiếu thu (Fees & Printer)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-tolaptrinh-243-auto-load-thong-tin-xuat-hoa-don.md).
+![Case 1 Option Tắt](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230428-260_case1-option-off.png)
+![Case 1 Tắt option + Mst,ĐV,NCT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230430-263_case1-fees-off-va-nut-mst.png)
+![Case 3 Option Bật](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230430-264_case3-option-on.png)
+![Case 2 Ưu tiên thuchi cũ](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230444-case2-fees-uu-tien-thuchi.png)
+![Case 3 Flyout Tiếp nhận](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230433-266_case3-fees-them-flyout-v2.png)
+![Case 3 CLS tự do Flyout](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230433-267_case3-fees-clstudo-flyout.png)
+![Case 4 Flyout báo thiếu](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230435-268_case4-fees-thieu-3-truong.png)
+![Case 4 Printer xbb Flyout](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230442-271_case4-printer-xbb-flyout.png)
+![Case 5 Printer Validate QHNS](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230442-272_case5-printer-qhns-validate.png)
+
 ## [v.3.26.1224.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612240-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612240-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612240-NasDHSolutions.json)</sup></sup></sub>
 ﻿- 🐛: Đồng bộ phát hành OTH.Adapter.v.1.26.1224.2 (R3 P1-1 & P1-2 — AGiamDinh.4750.XML01.MA_DOITUONG_KCB.cs): thay CmdPgSQL.DbOid (live SQL pg_database) bằng KqClsToaThuocHelper.BuildDbScopeKey(CmdPgSQL.conn) (0 SQL round-trip, null-safe); bổ sung TTL 60s, giới hạn 256 entries và không cache giá trị rỗng "" cho _dmDoiTuongBhytFallbackCache; khóa chặt Guard Nhóm 0 (string.IsNullOrEmpty(bhyt) || bhyt == "0" trả "9" kể cả khi isTheTam == true).
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
