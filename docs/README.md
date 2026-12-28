@@ -6,6 +6,43 @@
 
 #
 
+## [v.3.26.1228.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-NasDHSolutions.json)</sup></sup></sub>
+
+### v.3.26.1228.2 — Bổ sung Mã BN, Số ID, Ngày CT (dd/MM/yyyy HH:mm:ss) cho Báo cáo thu tiền KCB & Phiếu thu đã xóa, tối ưu fallback pay.exchanges (YEUCAU#1164#72275 · PR #866)
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Đóng gói phát hành **`Fees.exe v.3.26.1228.2`** tích hợp **`HosFees.dll v.3.26.1228.1`** — bổ sung đầy đủ 3 cột **Mã BN (`mabn`)**, **Số ID (`makb` — khớp cột `Số ID` trên Tab 1 `Biên lai`)**, và **Ngày CT (`ngayct`, định dạng `dd/MM/yyyy HH:mm:ss`)** lên lưới hiển thị & file Xuất Excel của cả **Tab 3 (`Báo cáo thu tiền KCB`)** và **Tab 4 (`Phiếu thu đã xóa`)** trên `FrmBangKeBL`; nâng định dạng `dd/MM/yyyy HH:mm:ss` cho popup `Xem biên lai con` (`Ngày giờ thu` / `Ngày xóa`); sửa `BuildGroupedTable` tính đúng `minNgayCt` khi gộp theo bệnh nhân trên RAM; bổ sung mô tả `mabn`/`makb`/`soct` trong `FieldList` của `Thiết kế mẫu in`; và tối ưu `EnrichMissingBankTransId` bỏ quét thừa `pay.exchanges` trên phiếu tiền mặt không có bằng chứng QR.
+- **Phạm vi ảnh hưởng & mặc định an toàn:** **`Zero-DDL 100%`**. Giữ nguyên chuẩn hóa `ClassifyPaymentMethod` (`Tiền mặt` / `Chuyển khoản` / `Tiền mặt / Chuyển khoản`), giữ nguyên mẫu in mặc định 13 cột `A–M` khổ A4 ngang `1099f` (`XRptBaoCaoThuTienKCB.cs` không đổi, tránh vỡ trang), giữ nguyên Tab 1 / Tab 2 và luồng đối soát Excel VietinBank.
+- **Yêu cầu CSDL / dịch vụ kèm theo:** **`Zero-DDL 100%`** — tương thích hoàn toàn **PostgreSQL `9.4+` → `17`**, không thay đổi bảng/cột/index.
+- **Bảng phiên bản tương thích (2 repo DAG — `PR #866` / `ea08c545b2`):**
+  | Tầng | Module | Phiên bản mới |
+  | :---: | :--- | :--- |
+  | 1 | `HosFees.dll` | `v.3.26.1228.1` |
+  | 2 | `Fees.exe` | `v.3.26.1228.2` |
+- **Mô tả hệ thống:** https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-yeucau-1164-mo-rong-bao-cao-thu-tien-kcb-doi-soat-vietinbank.md
+- **Hướng dẫn sử dụng:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Vien-phi-Bao-cao-thu-tien-KCB-va-doi-soat-VietinBank-YEUCAU-1164) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/vien-phi/bao-cao-thu-tien-kcb-va-doi-soat-vietinbank-yeucau-1164.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Fees | `PR #866` (`ea08c545b2`)] Phát hành `Fees.exe v.3.26.1228.2` tích hợp `HosFees.dll v.3.26.1228.1` (không sửa mã nguồn C# của EXE): bổ sung 3 cột `Mã BN` (`mabn`, 92px), `Số ID` (`makb`, 96px) trước `Tên Người bệnh` và `Ngày CT` (`ngayct`, `dd/MM/yyyy HH:mm:ss`, 132px) cho cả Tab 3 & Tab 4 (Tab 4 đổi `"Ngày thu"` → `"Ngày CT"` và nâng `"Ngày xóa"` lên `dd/MM/yyyy HH:mm:ss`); nâng `FrmChiTietBienLaiCon` lên `dd/MM/yyyy HH:mm:ss`; mở rộng Xuất Excel lên 16 cột `A–P` (Tab 3) & 17 cột `A–Q` (Tab 4) với text `@` cho `mabn`/`makb` và dời chuẩn công thức `=SUM(H..K)` (lệch `0.00 đ` vs lưới); bổ sung mô tả `mabn`/`makb`/`soct` trong `BuildFieldListDescriptions()` (giữ nguyên mẫu in mặc định 13 cột `A–M`).
+- 🐛: [HosFees] (1) Vá `BuildGroupedTable` tính đúng `minNgayCt` thực sự trong nhóm (bỏ qua `DBNull`/`DateTime.MinValue`) khi Tab 4 lọc theo `Ngày xóa` (`ORDER BY tc.ngayxoa ASC`), đồng bộ guard `nx != DateTime.MinValue` cho `maxNgayXoa`; (2) Vá lỗi P1 review độc lập trên Janus GridEX `FilterRow` cột `DateTime` (không lọc được `dd/MM/yyyy` trên `en-US` và `HH:mm` trên mọi locale) bằng cột hiển thị `ngayct_text`/`ngayxoa_text` + `DateTimeTextComparer`; (3) Tối ưu `EnrichMissingBankTransId` / `LookupBankTransIdsByTransactionIds`: giữ nguyên tra `current.exchanges` có index và chỉ fallback `pay.exchanges` cho dòng có bằng chứng QR (`thucthu_pay > 0 || !IsNullOrWhiteSpace(pay_payid) || non-cash pay_type`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1164
+- 📗: Zero-DDL 100%, tương thích PG `9.4.26` (`duc_so10_script:5436`, 0 lỗi SQL `42703`/`42P01`) & PG `11.5` (`binh_vienydhdt_2026n_new:5433`). `EXPLAIN ANALYZE`: `current.exchanges` `Index Scan` (`0.055 ms`), `pay.exchanges` `Seq Scan` (`1.131 ms`). `get_sql_trace` sau tối ưu: ngày `26/12/2026` (396 phiếu: 185 QR + 211 tiền mặt) giảm về **`0` query thừa sang `pay.exchanges`** (trước: 211 mã); ngày `14/12/2026` (`sobl=0000373`, `EDHFSMEKGA`, `bankinfo=""`) giảm từ 392 mã xuống **đúng `1` mã `EDHFSMEKGA` (`9.87 ms`, 0 lỗi)**; bật `Gộp theo bệnh nhân` trên Tab 4 `Lọc theo: Ngày xóa` tốn **`0` SQL mới**.
+- 📕: Build MSBuild `HosFees.dll` & `Fees.exe` (`0` lỗi), review độc lập chỉ-đọc **`0 P0 / 0 P1 / 0 P2`**, đối soát Excel `=SUM(...)` Tab 3 (`179,911,254 đ`) & Tab 4 (`13,512,494 đ`) lệch **`0.00 đ`**, E2E WinForms qua `dh-his-bridge v3.31.3` đạt đủ 6/6 ca (**10/10 ảnh S3 `0% PII`, `HTTP 200`**):
+  1. ![Ca 1 — Tab 3 lọc 0002165 (trái: Mã BN 2026005371, Số ID 2612006851)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1307_yc1164_ca1_tab3_0002165_left.png)
+  2. ![Ca 1 — Tab 3 lọc 0002165 (phải: Chuyển khoản, Ngày CT 26/12/2026 15:22:47)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1308_yc1164_ca1_tab3_0002165_right.png)
+  3. ![Ca 2 — Tab 4 lọc 0002164 (trái: Mã BN, Số ID, nền hồng QR đã xóa)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1313_yc1164_ca2_tab4_0002164_left.png)
+  4. ![Ca 2 — Tab 4 lọc 0002164 (phải: 900T26C17PHV9AMT, Ngày CT 15:16:28, Ngày xóa 15:22:08)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1315_yc1164_ca2_tab4_0002164_right_v2.png)
+  5. ![Ca 2 — Tab 4 Lọc theo Ngày xóa + Gộp theo BN (0 SQL, minNgayCt 14:46:00)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1316_yc1164_ca2_tab4_gop_minngayct.png)
+  6. ![Ca 3 — Popup Xem biên lai con Tab 4 (Ngày giờ thu & Ngày xóa HH:mm:ss)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1317_yc1164_ca3_bienlaicon_tab4.png)
+  7. ![Ca 4 — Xem trước trang in mặc định giữ nguyên 13 cột A–M](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1311_yc1164_ca4_printpreview_13col.png)
+  8. ![Ca 4 — Trình thiết kế mẫu in .repx (FieldList đủ mabn, makb, soct, ngayct, ngayxoa)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1312_yc1164_ca4_designer_fieldlist.png)
+  9. ![Ca 6 — Hồi quy Tab 1 Biên lai (622 dòng, 0 lỗi)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1318_yc1164_ca6_tab1_regression.png)
+  10. ![Ca 6 — Tương thích đa DB PG 9.4.26 (duc_so10_script:5436, 0 lỗi SQL)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1164/202612281356-1319_yc1164_ca6_pg94_tab3.png)
+
 ## [v.3.26.1228.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
