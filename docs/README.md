@@ -6,6 +6,44 @@
 
 #
 
+## [v.3.26.1228.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612281-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Cho phép cấu hình ánh xạ nhóm máy PACS (**Tab 3 `XFrmOptionPACS` — `Mapping Nhóm Máy (dmloaicls)`**) có hiệu lực đầy đủ khi bệnh viện dùng kết nối **`ECO_HL7`** (cả khi gửi chỉ định mới `CREATE_ORDER` lẫn hủy chỉ định `CANCEL_ORDER`, trường `OBR-24`), đồng thời giữ an toàn mặc định ECO và chặn ký tự đặc biệt HL7 làm lệch bản tin.
+- **Phạm vi ảnh hưởng:** Tab 3 `XFrmOptionPACS` (`HospitalAdmin`) và luồng gửi/hủy chỉ định `ECO_HL7` (`Diagnose`, `Prescription`, `Treatment`, `Register`, `Fees`). Giữ nguyên `ORC-5=SC` khi gửi mới và `ORC-5=CA` khi hủy.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** — cấu hình lưu trong JSON `current.coderun` (`code = 'EOptionPACS'`), **0 query phát sinh mới** (dùng cache RAM TTL 60s sẵn có của `PacsOptionHelper`), tương thích hoàn toàn **PostgreSQL `9.4+`**.
+- **Tương thích ngược:** Các bệnh viện `ECO_HL7` cũ **chưa có** hoặc để `ModalityGroupMap = null` vẫn giữ nguyên ánh xạ chuẩn ECO (`XQ/XQKTS → DX`, `CCT → CT`, `MRI → MR`, `SA → US`, `NS1 → ES`, `NS2 → ED`, `DT → ECG`, `DN → EEG`, `LX/CN/LHN/TL/DC → OT`, `MG → DX`); mở `XFrmOptionPACS` không còn tự bơm bộ mặc định VIETRAD (`XQ → DR`, `DT → TDCN`...).
+- **Lưu ý quan trọng cho Tổ Triển Khai:** Rà soát lại **Tab 3 `Mapping Nhóm Máy (dmloaicls)`** tại các bệnh viện đang bật `ECO_HL7` mà **trước đây đã từng lưu giá trị nháp / thử nghiệm** (ví dụ `CCT → CTXXX` trên `emr_omon`) trước khi đưa vào vận hành chính thức, vì từ bản này `ECO_HL7` sẽ gửi đúng giá trị đã cấu hình trên Tab 3 vào `OBR-24`.
+- **Bảng phiên bản tương thích (9 repo DAG — `PR #862` / `e2fb0abb1f`):**
+  | Tầng | Module | Phiên bản mới |
+  | :---: | :--- | :--- |
+  | 1 | `OTH.Entity.dll` | `v.1.26.1228.1` |
+  | 1 | `DH.PublicCLS.dll` | `v.3.26.1228.0` |
+  | 2 | `OTH.XForms.v.1.0.dll` | `v.1.26.1228.2` |
+  | 3 | `HospitalAdmin.exe` | `v.3.26.1228.4` |
+  | 3 | `Diagnose.exe` | `v.3.26.1228.1` |
+  | 3 | `Prescription.exe` | `v.3.26.1228.1` |
+  | 3 | `Treatment.exe` | `v.4.26.1228.2` |
+  | 3 | `Register.exe` | `v.3.26.1228.0` |
+  | 3 | `Fees.exe` | `v.3.26.1228.1` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Fees | `PR #862` (`e2fb0abb1f`)] Phát hành `Fees.exe v.3.26.1228.1`: Đóng gói phát hành `Fees.exe v.3.26.1228.1` tích hợp bộ DLL `PR #862` (`OTH.Entity v.1.26.1228.1`, `DH.PublicCLS v.3.26.1228.0`, `OTH.XForms.v.1.0 v.1.26.1228.2`). Không sửa mã nguồn C# của EXE này.
+- 🐛: Khắc phục lỗi `ECO_HL7` bỏ qua `ModalityGroupMap` khi gửi mới (`DO56/LX` gửi `OBR-24=OT` thay vì `SC`, `CH3079/CCT` gửi `OBR-24=CT` thay vì `CTXXX`) và gửi thô `LX`/`CCT` khi hủy; chặn lệch số cột `|` bằng `SanitizeHl7Modality()` (`| ^ ~ \ &` + `char.IsControl`); vá P1 #1 tại `XFrmOptionPACS.LoadDataFromDB()` tránh ghi đè mặc định VIETRAD vào `current.coderun` của BV `ECO_HL7` cũ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1165
+- 📗: Zero-DDL 100% — JSON `current.coderun` (`code = 'EOptionPACS'`), 0 query DB phát sinh mới (`EXPLAIN (ANALYZE, BUFFERS)`: `0.097 ms`, `shared hit=2`).
+- 📕: Unit test `Yc1165Tests` **153/153 PASS**, review độc lập chỉ-đọc **`APPROVE_WITH_NOTES` (`0 P0 / 0 P1`)**, E2E WinForms trên clone `tmp_repro_yc1165` (`dh-his-bridge v3.31.3`, mock loopback, `0% PII`, **6/6 ảnh S3 `HTTP 200`**):
+  1. ![So sánh Trước / Sau (Case 1 vs Case 2)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281222-1292_debug-image-diagnose-yc1165-compare-before-after.png)
+  2. ![Case 1 — Trước sửa (DO56→OT, CH3079→CT)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281222-1288_debug-image-diagnose-yc1165-case1-before-clean.png)
+  3. ![Case 2 — XFrmOptionPACS Tab 3 (ECO_HL7, caption/hint mới, SC)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281222-1289_debug-image-admin-xfrmoptionpacs-yc1165-tab3-eco.png)
+  4. ![Case 2 — XFrmOptionPACS Reset mặc định ECO_HL7](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281222-1290_debug-image-admin-xfrmoptionpacs-yc1165-reset-eco.png)
+  5. ![Case 2 — Sau sửa (DO56→SC, CH3079→CTXXX CREATE & CANCEL)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281222-1291_debug-image-diagnose-yc1165-case2-after.png)
+  6. ![Vá P1 #1 — Mở XFrmOptionPACS ECO_HL7 (ModalityGroupMap=null) giữ Mặc định ECO](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1165/202612281230-1293_debug-image-admin-xfrmoptionpacs-yc1165-eco-null-map-safe.png)
+
 ## [v.3.26.1228.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612280-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612280-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612280-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
 - **Mục đích:** Hoàn thiện bản khắc phục KT1 `YEUCAU#1150` theo hướng **PA 2B (Tái dùng RAM `0` SQL trên 3 form thu phí Ngoại trú / Nội trú / BANT + Hot-Reload + Tối ưu SQL PG `9.4+`)**, xử lý triệt để phiếu BHYT tách riêng phiếu dịch vụ (`loaibldv = 1`, `thucthubh = 0`, `synchddt = 0`), đồng nhất mô hình `soctvphd` và `soctvpcl`, và chuẩn hóa nhãn cấu hình `"BHYT có chênh lệch / không thanh:"`.
