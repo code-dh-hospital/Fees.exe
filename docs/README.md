@@ -6,6 +6,42 @@
 
 #
 
+## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (YEUCAU#1168 · PR #890)
+
+- **Mục đích:** Nâng cấp bộ sinh chuỗi VietQR VietinBank (`OTH.PAY.ViettinBank.QRCode.dll v.1.26.1230.0` tích hợp vào `Fees.exe v.3.26.1230.1` và `HospitalPrinter.exe v.3.26.1230.2`) hỗ trợ truyền động tên bệnh nhân (`{{Hoten}}` / `{{tenbn}}`, `{{Mabn}}`, `{{Makb}}`, `{{Maba}}`, `{{IdKhambenh}}` / `{{sobl}}`...) vào nội dung thanh toán trường `62.08`, tự bỏ dấu tiếng Việt chuẩn ASCII (gồm `đ`/`Đ`), tự cắt độ dài an toàn và tự tính lại độ dài TLV `62.08` / `62` + CRC-16/CCITT-FALSE.
+- **Biến chạy thử an toàn (MẶC ĐỊNH TẮT — không ảnh hưởng khách hàng khác):**
+  - Đặt bên trong node `VietQRVietinbank` (và/hoặc `VietQRVietinbankNhaThuoc`) của cấu hình JSON `current.coderun` (`code = 'qrcode_qrListener'`):
+    - **`"EnableDynamicTag62"`** (`bool`, mặc định **`false`** khi không khai báo / `null` / không hợp lệ): khi `false`, giữ nguyên **100% byte-for-byte** hành vi cũ cho toàn bộ khách hàng.
+    - **`"MaxLength6208"`** (`int` tùy chọn, mặc định **`25`**, tự clamp an toàn trong `[1, 95]`): giới hạn độ dài tối đa của nội dung trường `62.08` (bao phủ `99,8%` bệnh nhân mẫu Viện YDHDT).
+  - **Chống rò key cấu hình vào QR:** Cả nhánh `false` và `true` đều chỉ xuất các thẻ EMVCo 2 chữ số `^\d{2}$`, bảo đảm `EnableDynamicTag62` / `MaxLength6208` không bao giờ lọt vào chuỗi QR.
+- **Hướng dẫn bật chạy thử cho Viện YDHDT (`79426`):**
+  - Trong `current.coderun` (`code = 'qrcode_qrListener'`), bổ sung vào node `VietQRVietinbank` (và `VietQRVietinbankNhaThuoc` nếu dùng nhà thuốc): `"EnableDynamicTag62": true`, `"MaxLength6208": 25`, và đổi `"62": { "08": "{{Hoten}}" }` (hoặc `"62": "0824{{Hoten}}"`).
+  - **Lưu ý quan trọng khi triển khai:** Bắt buộc **cập nhật đồng bộ tệp `qrListener.js.option.json`** trên máy chủ dịch vụ `dhqr79426` tại bệnh viện để tránh bị ghi đè lại `current.coderun` khi khởi động lại dịch vụ QR; **không cài** dịch vụ `dhqr79426` trùng tại văn phòng công ty.
+  - **Xác nhận thực địa trước khi mở rộng:** Nhờ quét thử mã QR bằng **VCB Digibank / VietinBank iPay** (dừng ở màn hình xác nhận, không chuyển tiền) và xác nhận với đầu mối VietinBank xem tài khoản định danh của Viện YDHDT có ràng buộc riêng với trường `62.08` hay không.
+- **Yêu cầu CSDL & dịch vụ:** **Zero-DDL 100%** (tương thích PostgreSQL `9.4+`, `0` thay đổi bảng/cột/index) và **`0` câu SQL mới** (đọc trực tiếp từ object `OTH.Entity.HosFees.QRPay` trên RAM).
+- **Bảng phiên bản tương thích (DAG 3 repo — `YEUCAU#1168 · PR #890`):**
+
+| Thứ tự DAG | Module / Repo | Tập tin đầu ra | Phiên bản cũ | Phiên bản mới |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | `OTH.PAY.ViettinBank.QRCode` | `OTH.PAY.ViettinBank.QRCode.dll` | `1.26.0813.4` | `1.26.1230.0` |
+| 2 | `Fees` | `Fees.exe` | `3.26.1230.0` | `3.26.1230.1` |
+| 3 | `Printer` | `HospitalPrinter.exe` | `3.26.1230.1` | `3.26.1230.2` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Fees `v.3.26.1230.1` | `PR #890` (`e783ee89cb`)] Bổ sung biến chạy thử an toàn `EnableDynamicTag62` (mặc định `false`, cô lập tại `IsDynamicTag62Enabled(JObject)`) và `MaxLength6208` (mặc định `25`, clamp `[1, 95]`) trong `OTH.PAY.ViettinBank.QRCode/GenQR.ByVietQR.cs`; parse JSON sang `JToken` trước khi replace placeholder (`{{amount}}`, `{{billNumber}}`, toàn bộ thuộc tính scalar của `QRPay` + alias `{{tenbn}}`, `{{sobl}}`), chuẩn hóa tag `62` dạng Object & String (bỏ dấu tiếng Việt gồm `đ`/`Đ`, UPPERCASE, giữ `[A-Z0-9 ./_-]`, fallback `"CHUYEN TIEN NHANH QUA QR"` không sinh `0800`, giữ nguyên byte-for-byte sub-TLV tĩnh hợp lệ, giới hạn tổng tag `62 <= 99`), lọc khóa root `^\d{2}$` chống rò key cấu hình và bỏ qua root tag `"63"` dư trước khi tính CRC-16/CCITT-FALSE trên ASCII thuần.
+- 🐛: [OTH.PAY.ViettinBank.QRCode] Khắc phục lỗi lệch độ dài sub-TLV `0824` khi đổi nội dung trường `62` (vd `"0824THANH TOAN VIEN PHI"` tự sửa thành `62230819THANH TOAN VIEN PHI`), tránh vỡ JSON khi tên BN chứa `"` / `\`, tránh lỗi `ClsExtensionMethods.replaceForce` trả rỗng khi `input == pattern`, và vá các edge case từ review độc lập (Int64 overflow cho `MaxLength6208`, trùng tag `63`, JSON non-object, unpaired UTF-16 surrogate).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1168
+- 📗: Zero-DDL 100%, `0` câu SQL mới, không đụng `FrmXKXuatBL.cs` / `FrmInPhieuKCB.cs` / `HosFees` / `Printer` / `dh-javascript-sources`; giữ nguyên 100% chữ ký public method `ByVietQR.genQRDataByQrListenerOption` (binary compatibility tuyệt đối).
+- 📕: Kiểm thử tự động đạt **12/12 Unit Test** (đủ 9/9 case yêu cầu, `TC-01` khớp 100% byte-for-byte với DLL `main`), review độc lập chỉ-đọc `0 P0` (đã vá `2/2 P1` + `5/7 P2`), E2E WinForms thực địa trên `Fees.exe` (`FrmCPhiBenhNhan`, DB clone cô lập `tmp_repro_yc1168_vietqr_62`, `UrlStoreBillInfo=""`, VA giả lập `9999999`, `block_external`, `eInvoiceMode=block`, `allowedExternalCount=0`) & giải mã ZXing trực tiếp ảnh `PHIẾU THU` PDF (TRƯỚC: `62280824CHUYEN TIEN NHANH QUA QR` CRC `8DD0` PASS → SAU: `62230819TEST NGUYEN THI DAO` CRC `F692` PASS, `0` key rò · **3/3 ảnh S3 `HTTP 200`, `0% PII`, `0% secret`**):
+  1. ![Đối chiếu Trước/Sau PHIẾU THU & QR VietQR Tag 62.08 (ZXing decode + CRC-16 PASS)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1168/202612292221-1397_yc1168_before_after_vietqr_62_compare.png)
+  2. ![FrmCPhiBenhNhan lượt TRƯỚC (EnableDynamicTag62=false, maskPii + sanitizeTitleBar)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1168/202612292221-1393_yc1168_before_frmcphibenhnhan.png)
+  3. ![FrmCPhiBenhNhan lượt SAU (EnableDynamicTag62=true, 62.08={{Hoten}}, maskPii + sanitizeTitleBar)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1168/202612292221-1395_yc1168_after_frmcphibenhnhan.png)
+
 ## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (YEUCAU#1167 · PR #888)
