@@ -6,6 +6,74 @@
 
 #
 
+## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (YEUCAU#1167 · PR #888)
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - `DHG.Hospital Printer` (`HospitalPrinter.exe`) → **Hệ thống → Cấu hình tham số** (`XFrmOptionPrinter`) → tab **Dành cho nhà thuốc** → mục **Mở form Viện phí khi nhấn In tại Nhà thuốc** (có nút link Wiki mở hướng dẫn trực tiếp).
+  - Áp dụng tại màn hình **Xuất bán lẻ** (`FrmXKXuatBL` — nút **In**) và **In phiếu KCB** (`FrmInPhieuKCB` — toa bác sĩ `xbb` chưa thu tiền).
+  - `DHG.Hospital Fees` (`Fees.exe`) → **Thu phí ngoại trú / nhà thuốc** (`FrmCPhiBenhNhan`) và toàn bộ báo cáo thu tiền / đối soát (`FrmBangKeBL` Tab 1–4, `FrmBKThuChi`, `XFrmExchanges`).
+- **Mục đích & 3 mức tùy chọn cấu hình (mặc định `0 — Tắt`):**
+  - **`0` — Tắt (Mặc định):** Giữ nguyên 100% hành vi cũ của `Xuất bán lẻ` và `In phiếu KCB`.
+  - **`1` — Mở form Viện phí & chỉ Lập (chưa lưu):** Khi nhấn **In** ở phiếu chưa thu, mở ngay `FrmCPhiBenhNhan` đúng bệnh nhân/phiếu (`makh = "BL" + sohd` với `xbl`, `(mabn, makb)` với `xbb`), tự lập chi phí thuốc nhà thuốc (`btnThuocNT`), để nhân viên kiểm tra và bấm **Lưu** (sau khi lưu tự `ShowQR` chuẩn `Fees`).
+  - **`2` — Mở form Viện phí, tự Lập & tự Lưu luôn (+ tự `ShowQR`):** Khi nhấn **In** ở phiếu chưa thu, mở nhanh `FrmCPhiBenhNhan` (Warm Cache, không treo UI), tự lập & tự lưu phiếu thu `current.thuchi` (`nhathuoc = 1`, `loaibldv = 1`, `pay_qrid` 10 ký tự prefix `9YDHMRU`), tự `ShowQR` và tự động kiểm tra trạng thái thanh toán QR mỗi 2.5s (kể cả máy 1 màn hình qua `FrmSingleScreenQrPreview`).
+- **Khóa chặt 1 bệnh nhân (`SinglePatientLock`) & Chống thu nhầm:** Khi mở `FrmCPhiBenhNhan` từ `Printer`, hệ thống khóa chặt 3 lớp (UI/ô tìm kiếm/nút Thêm/lưới BN, phím tắt `F2`/`F3`/`Ctrl+F`, tầng dữ liệu) chỉ cho xem và thao tác đúng bệnh nhân đang chọn. Khi mở `Fees.exe` độc lập, form mở tự do 100% như trước.
+- **Tắt hẳn QR tạm (`-TEMP`) & Chung luồng QR chuẩn `Fees`:** Khi bật mức `1` hoặc `2`, hệ thống tắt triệt để QR tạm (`-TEMP` trên `pshdxn.pay_payid`) và ẩn/vô hiệu hóa `qrStatus` trên **cả** `FrmXKXuatBL` lẫn `FrmInPhieuKCB`. 100% giao dịch QR đi chung 1 luồng duy nhất qua `current.thuchi` và `current.exchanges` như `Fees`, đảm bảo đối soát VietinBank và HĐĐT MISA Web chính xác.
+- **Cảnh báo xác nhận khi xóa phiếu thu đã nhận tiền QR (`btnXoa`):** Khi nhân viên bấm **Xóa** trên chứng từ đã nhận tiền QR (đọc tươi DB), phần mềm hiển thị hộp thoại xác nhận (`Yes/No`, nút mặc định **`Bỏ qua` / `No`**), nêu rõ số chứng từ, số tiền, mã giao dịch, rủi ro lệch sao kê VietinBank và khuyến nghị dùng chức năng **`Nhập BN trả bán lẻ`** + báo Kế toán đối soát; bấm **Bỏ qua** giữ nguyên phiếu, bấm **Đồng ý** mới đi tiếp luồng xóa chuẩn (áp dụng đồng nhất trên cả `Printer → FrmCPhiBenhNhan` và `Fees.exe` độc lập).
+- **Lưu ý vận hành (`P2-1`):** Ở `FrmXKXuatBL` mức `2`, sau khi đóng `FrmCPhiBenhNhan`, lưới bán lẻ tự làm tươi trạng thái đã thu (`soctvp`, `dathu = 1`) mà chưa tự đẩy lệnh in giấy; nếu cần in phiếu giấy bán lẻ, nhân viên nhấn **In** lại (hệ thống kiểm tra đã có `soctvp`, tuyệt đối không tạo trùng phiếu thu).
+- **Yêu cầu CSDL & dịch vụ:** **Zero-DDL 100%** (tương thích PostgreSQL `9.4+`, không đổi bảng/cột/index) và **0 sửa `dh-javascript-sources`** (webhook `pgSQL.js` đã hỗ trợ sẵn `current.thuchi.pay_qrid`).
+- **Tài liệu hướng dẫn khách hàng:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Mo-form-Vien-phi-khi-nhan-In-Nha-thuoc-YEUCAU-1167)
+- **Bảng phiên bản tương thích (DAG 8 repo — `YEUCAU#1167`):**
+
+| Thứ tự DAG | Module / Repo | Tập tin đầu ra | Phiên bản cũ | Phiên bản mới |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | `OTH.Entity` | `OTH.Entity.dll` | `1.26.1229.3` | `1.26.1230.0` |
+| 2 | `OTH.XForms` | `OTH.XForms.dll` | `1.26.1229.4` | `1.26.1230.0` |
+| 3 | `OTH.XForms.v.1.0` | `OTH.XForms.v.1.0.dll` | `1.26.1229.1` | `1.26.1230.0` |
+| 4 | `HosFees` | `HosFees.dll` | `3.26.1228.1` | `3.26.1230.0` |
+| 5 | `Fees` | `Fees.exe` | `3.26.1228.2` | `3.26.1230.0` |
+| 6 | `HosPrinter.BangKe` | `HosPrinter.BangKe.dll` | `3.26.1226.0` | `3.26.1230.0` |
+| 7 | `HosPrinter` | `HosPrinter.dll` | `3.26.1229.2` | `3.26.1230.0` |
+| 8 | `Printer` | `HospitalPrinter.exe` | `3.26.1229.3` | `3.26.1230.0` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Fees | `YEUCAU#1167` · `PR #888`] Phát hành đồng bộ `Fees.exe v.3.26.1230.0` tích hợp `HosFees.dll v.3.26.1230.0` (cảnh báo xác nhận xóa phiếu thu đã nhận tiền QR bằng `XMsgBox.Ques` mặc định `Bỏ qua`, đồng nhất luồng QR chuẩn `Fees` & báo cáo thu tiền/đối soát VietinBank). Không sửa mã nguồn C# của EXE này.
+- 🐛: Bảo toàn 100% hành vi `Fees.exe` độc lập (`SinglePatientLock = false`, tìm kiếm/chuyển nhiều BN bình thường) và ngăn bấm nhầm xóa phiếu thu đã nhận tiền QR.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1167
+- 📗: Zero-DDL 100% (tương thích PostgreSQL `9.4+`, `0` sửa `dh-javascript-sources`). `EXPLAIN (ANALYZE, BUFFERS)`: truy vấn poll QR & kiểm tra tươi `btnXoa` dùng khóa ăn index `idx_thuchi_mabn_makb` (`0.088 ms`) & `exchanges_idx` (`0.072 ms`), `0` `Seq Scan`; Warm Cache `FrmCPhiBenhNhan` đạt `< 200 ms` (warm hit) so với cold load và `0` treo UI.
+- 📕: Review độc lập chỉ-đọc 3 vòng đều đạt **PASS (`0 P0 / 0 P1`)**; E2E thực địa đầy đủ (`TC01–TC14`, `TC08-No`, `TC08-Yes`, `TC11-Confirm` + đối soát 6 báo cáo `SQL == UI`, chênh lệch `0`) trên DB clone `tmp_repro_yc1167_pa4a` (`dh-his-bridge v3.31.6`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, `27/27` media S3 `HTTP 200`):
+  - **Vòng 3 — `TC08-No` (`Printer → FrmCPhiBenhNhan`, bấm `Xóa` phiếu QR `NA4.00009/12` → hộp thoại cảnh báo xác nhận mặc định `Bỏ qua`, bấm `Bỏ qua` giữ `xoa=0`):** ![TC08-No QR Confirm](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612292202-1390_capture_agent-frmmain-06em_1798581703510.png)
+  - **Vòng 3 — `TC08-Yes` (`FrmBangKeBL` Tab 4 `Phiếu thu đã xóa`, bấm `Đồng ý` xác nhận xóa phiếu QR `NA4.00009/12` `0000485` `6,500 đ` → `xoa=1`, nền hồng QR):** ![TC08-Yes Tab 4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612292206-1392_capture_agent-frmmain_expb-5hbz_1798581948730.png)
+  - **Vòng 3 — `TC11-Confirm` (`Fees.exe` độc lập bấm `Xóa` phiếu QR `NA4.00002/12` `0000475` `19,500 đ` → hộp thoại cảnh báo xác nhận đồng nhất mặc định `Bỏ qua`, bấm `Bỏ qua` giữ `xoa=0`):** ![TC11-Confirm Fees](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612292204-1391_capture_agent-frmmain_expb-5hbz_1798581846610.png)
+  - **Vòng 2 — `TC12` (`SinglePatientLock` khóa 1 BN trên `FrmCPhiBenhNhan` từ Printer):** ![TC12 SinglePatientLock](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1378_yc1167_tc12_single_patient_lock.png)
+  - **Vòng 2 — `TC13` (Chuyển chéo Warm Cache `xbl → xbb` & khóa lại đúng BN #2):** ![TC13 Switch Lock xbb](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1379_yc1167_tc13_lock_switch_xbb.png)
+  - **Vòng 2 — `TC11` (`Fees.exe` độc lập mở tự do không khóa):** ![TC11 Fees Unlocked](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1382_yc1167_tc11_fees_unlocked.png)
+  - **Vòng 2 — `TC14` (Parity QR `Fees.exe` độc lập cùng luồng `9YDHMRU`):** ![TC14 Fees QR Parity](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1383_yc1167_tc14_fees_qr_parity.png)
+  - **Vòng 2 — Báo cáo `FrmBangKeBL` Tab 1 (Chỉ Nhà thuốc — `SQL == UI`, chênh lệch `0`):** ![FrmBangKeBL Tab 1](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612291451-1384_yc1167_rpt_bangkebl_tab1_nhathuoc.png)
+  - **Vòng 2 — Báo cáo `FrmBangKeBL` Tab 3 (`BaoCaoThuTienKCB` — `SQL == UI`, chênh lệch `0`):** ![FrmBangKeBL Tab 3](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1385_yc1167_rpt_baocaothutienkcb_tab3.png)
+  - **Vòng 2 — Báo cáo `FrmBangKeBL` Tab 4 (`Phiếu thu đã xóa`):** ![FrmBangKeBL Tab 4](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1386_yc1167_rpt_phieuthudaxoa_tab4.png)
+  - **Vòng 2 — Báo cáo `FrmBKThuChi` (Chi tiết/Tổng hợp thu chi Nhà thuốc — `SQL == UI`, chênh lệch `0`):** ![FrmBKThuChi](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612291451-1387_yc1167_rpt_bkthuchi_nhathuoc.png)
+  - **Vòng 2 — Đối soát VietinBank `XFrmExchanges` (`thuchi.pay_payid ↔ exchanges.billid`):** ![XFrmExchanges](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1388_yc1167_rpt_vietinbank_exchanges.png)
+  - **Vòng 2 — Báo cáo bán lẻ `FrmBKXuatBLe` trên `HospitalPrinter` (`SQL == UI`, chênh lệch `0`):** ![FrmBKXuatBLe](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291451-1381_yc1167_rpt_printer_kebl.png)
+  - **Vòng 1 — Giao diện tùy chọn `XFrmOptionPrinter` (3 mức `0/1/2` + link Wiki):** ![Option UI](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1362_yc1167_01_option_ui.png)
+  - **Vòng 1 — `TC01` (Mode `0` Tắt giữ 100% hành vi cũ):** ![TC01 Mode 0](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1357_yc1167_tc01_mode0_old_behavior.png)
+  - **Vòng 1 — `TC02A` (Mode `1` Mở & tự Lập `btnThuocNT`, chưa lưu):** ![TC02A Mode 1](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1359_yc1167_tc02a_mode1_lap_chua_luu.png)
+  - **Vòng 1 — `TC02B` (Mode `1` Sau khi nhân viên bấm Lưu → tự `ShowQR` `9YDHMRU`):** ![TC02B Mode 1 QR](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1360_yc1167_tc02b_mode1_after_save_qr.png)
+  - **Vòng 1 — `TC03A` (Mode `2` Tự mở, tự Lập & tự Lưu + tự `ShowQR`):** ![TC03A Mode 2](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1363_yc1167_tc03a_mode2_autosave_qr.png)
+  - **Vòng 1 — `TC03B` (Webhook về → Auto-poll 2.5s tự cập nhật `Đã thanh toán thành công`):** ![TC03B Auto-poll](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1364_yc1167_tc03b_webhook_autopoll_paid.png)
+  - **Vòng 1 — `TC04` (Đã thu rồi nhấn In lại không tạo trùng phiếu thu):** ![TC04 No Dup](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1361_yc1167_tc04_paid_reprint_no_dup.png)
+  - **Vòng 1 — `TC03/TC05` (Bảng kê biên lai phân tách đúng Tiền mặt vs QRCODE):** ![TC03 TC05 BangKeBL](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1375_yc1167_tc03_tc05_fees_bangkebl.png)
+  - **Vòng 1 — `TC06` (Warm Cache đổi BN #1 → BN #2 sạch state, không rò QR):** ![TC06 Warm Cache](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1366_yc1167_tc06_bn2_warm_cache_isolation.png)
+  - **Vòng 1 — `TC07` (Máy chưa có `capsoct` lần đầu → mở `FrmQuyenBL` an toàn):** ![TC07 QuyenBL](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1370_yc1167_tc07_first_time_quyenbl_warn.png)
+  - **Vòng 1 — `TC08` *(ảnh lịch sử bản chặn cứng Vòng 1 — đã đổi sang cảnh báo xác nhận `TC08-No`/`TC08-Yes` ở Vòng 3)*:** ![TC08 Historical](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1365_yc1167_tc08_btnxoa_qr_hard_blocked.png)
+  - **Vòng 1 — `TC10` (Toa BS `xbb` trên `FrmInPhieuKCB` gộp 2 toa trước/sau):** ![TC10 xbb](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291405-1377_yc1167_tc10_xbb_before_after_composed_v2.png)
+  - **Vòng 1 — `TC11` (Hồi quy `Fees.exe` độc lập Vòng 1):** ![TC11 V1](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612291404-1371_yc1167_tc11_fees_standalone_regression.png)
+  - **Video E2E có overlay (`TC03` / `TC06` Warm Cache Hit):** https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612291404-1367_video_agent-frmmain-cnk3_1798552240114.mp4
+
 ## [v.3.26.1228.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612282-NasDHSolutions.json)</sup></sup></sub>
 
 ### v.3.26.1228.2 — Bổ sung Mã BN, Số ID, Ngày CT (dd/MM/yyyy HH:mm:ss) cho Báo cáo thu tiền KCB & Phiếu thu đã xóa, tối ưu fallback pay.exchanges (YEUCAU#1164#72275 · PR #866)
