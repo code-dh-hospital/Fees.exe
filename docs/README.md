@@ -6,6 +6,20 @@
 
 #
 
+## [v.3.26.1230.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612302-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#295] Phát hành B4 `Fees.exe` đồng bộ ký số EMR 3 tầng (`XtraRPT v.3.26.1230.1`, `DH.ChuKySo v.24.26.1230.0`, `OTH.XForms v.1.26.1230.1`)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Mục đích:** Rebuild phát hành **`Fees.exe`** đồng bộ trọn bộ DLL ký số EMR 3 tầng Phần 1/2 (`XtraRPT v.3.26.1230.1`, `DH.ChuKySo v.24.26.1230.0`, `OTH.XForms v.1.26.1230.1`): bỏ hẳn `vai_tro` và fallback `"Cấp N"` (`#73504`), gỡ chặn cục bộ CTS ở client, zero-password `Action="XEM"`, tương thích `dh-chukyso-go >= fcdaf621`.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** (tương thích PostgreSQL `9.4+`).
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: Đồng bộ B4 `Fees.exe` liên kết `XtraRPT v.3.26.1230.1`, `DH.ChuKySo v.24.26.1230.0`, `OTH.XForms v.1.26.1230.1` (`PR #891`, không sửa mã nguồn C# của `Fees`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/295
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng build Release 10/10 DAG và E2E 2 chế độ (`0% PII`, `0% QR`):
+  - ![E2E EMR_KY_THEO_QUY_TRINH=true (DA_TRINH_KY)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612290809-367_capture_e2e-295-pkpn-r2_1798531725841.png)
+  - ![E2E EMR_KY_THEO_QUY_TRINH=false (DA_KY_DU EasyCA sandbox)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612290813-369_capture_e2e-295-pkpn-r2_1798532011261.png)
+
 ## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (YEUCAU#1168 · PR #890)
