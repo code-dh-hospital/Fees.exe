@@ -6,6 +6,22 @@
 
 #
 
+## [v.3.26.1231.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612311-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612311-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612311-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):** `Fees.exe` → **Hóa đơn điện tử** → **Đồng bộ hóa đơn cuối ngày** (`Vnpt/XFrmSync`) → nút **`Đồng bộ hóa đơn đang chọn`**, và `FrmCPhiBenhNhan` (phiếu thu viện phí `nhathuoc = 0` giữ nguyên 100% hành vi).
+- **Mục đích (`LOI#1167` · PA 2 Zero-DDL):** Đóng gói phát hành `Fees.exe` đồng bộ toàn chuỗi DAG (`OTH.Adapter.dll v.1.26.1231.1` → `OTH.XForms.v.1.1.dll v.1.26.1231.0` → `OTH.XForms.dll v.1.26.1231.1` → `HosFees.dll v.3.26.1231.1`). Khắc phục triệt để lỗi đồng bộ hóa đơn điện tử nhà thuốc VNPT bị gom 1 dòng theo lý do thu khi cấu hình **`Chi tiết hàng hóa với VAT chung`** (`UseDetailByCommonVat`, `CommonVat <= 0`) hoặc **`VAT nhập trên danh mục thuốc`** (`UseDetailByVatDmthuoc`, đơn có ≥1 thuốc `vatnhap <= 0`).
+- **Mặc định bật/tắt & yêu cầu CSDL:** Tự động áp dụng theo cấu hình `current.coderun` (`code = 'hddt_allhisoption'`) sẵn có của đơn vị. **`Zero-DDL 100%`** (PostgreSQL `9.4+`).
+- **Tài liệu hướng dẫn (Wiki):** https://i.dh-his.com/dh-assets/dh-huong-dan
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: `[OTH.Adapter]` Tách pure helper `ApiHddt.TinhTienChiTietSanPhamVnpt` bảo toàn bất biến `Total + VATAmount == Math.Round(thanhtien, numSole)` khi lập hóa đơn điện tử nhà thuốc VNPT.
+- 🐛: `[OTH.Adapter]` Sửa lỗi `ApiVnpt.Convert.cs` gán nhầm `thanhtien_thue = thanhtien` khi `vatnhap <= 0` làm nhân đôi `Amount` và kích hoạt fallback gom 1 dòng; bỏ rào cứng `thuchi.nhathuoc != 1` để các phiếu `UseNoDetail`/`NoUseHoahao` có `VATRate > 0` tính đúng `VATAmount`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1167
+- 📗: `Zero-DDL 100%` (PostgreSQL `9.4+`), `EXPLAIN (ANALYZE, BUFFERS)` `0.341 ms`, `0` Seq Scan.
+- 📕: Thực hiện theo mô tả [SỬA LỖI LẬP HÓA ĐƠN ĐIỆN TỬ NHÀ THUỐC VNPT KHÔNG THEO CẤU HÌNH CHI TIẾT HÀNG HÓA (PA 2 ZERO-DDL)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-sua-loi-lap-hddt-nha-thuoc-vnpt-chi-tiet-hang-hoa.md). Đã kiểm thử E2E thực địa qua MCP `dh-his-bridge` (`0% PII`, `synchddt = 0`, `sobl_hddt IS NULL`):
+![LOI#1167 — Đối chiếu Trước / Sau sửa trên HospitalPrinter.exe (XFrmVPNhaThuoc)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1167/202612310109-398_debug-image-printer-xfrmvpnhathuoc-before-after-compare.png)
+![LOI#1167 — Kiểm chứng biên UseDetailByVatDmthuoc và Đồng bộ cuối ngày trên Fees.exe (Vnpt/XFrmSync)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1167/202612310109-399_debug-image-fees-printer-case3-vatdmthuoc-xfrmsync.png)
+
 ## [v.3.26.1231.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612310-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612310-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612310-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
