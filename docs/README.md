@@ -6,6 +6,65 @@
 
 #
 
+## [v.3.26.1231.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612313-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612313-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612313-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **Nhà thuốc (`HospitalPrinter.exe` — In phiếu KCB):** **Quản lý in toa** → **In phiếu KCB** (`FrmInPhieuKCB`) → nút riêng **`Thu phí / In PT`** (góc trên bên trái cụm nút chức năng) hoặc dòng menu phụ **`Mở Thu phí nhà thuốc (In PT / HĐĐT)`** trong nút **`In toa thuốc + Mẫu BHYT ▼`**.
+  - **Nhà thuốc (`HospitalPrinter.exe` — Xuất bán lẻ):** **Xuất bán lẻ** (`FrmXKXuatBL`) → nút riêng **`Mở Thu phí / In PT & HĐĐT`** (đặt gọn tại ô `qrStatus` ẩn khi bật `V_BanLe_MoVienPhiKhiIn > 0`).
+  - **Màn hình đích (`FrmCPhiBenhNhan` — Thu phí nhà thuốc):** Mở ở chế độ **`ViewOrReprint`** (`Status.Xem`), tự khóa đúng `1/1` bệnh nhân, tự chọn đúng phiếu thu nhà thuốc (`nhathuoc = 1`, ưu tiên khớp chính xác `ExistingSoCtVp` ở bán lẻ, không nhầm phiếu viện phí `nhathuoc = 0`), sáng sẵn 1-click **`In`**, link **`phieuthutuin`**, **`Lập hóa đơn điện tử`**, **`Lập và In hóa đơn điện tử`**, **`Xem QR`**, **`Thuốc NT`**, **`Xóa`**.
+- **Mục đích nghiệp vụ (`YEUCAU#1167#issuecomment-75458` · `PA 2` · `PR #933`):**
+  1. Cho phép nhân viên nhà thuốc mở lại màn hình **Thu phí nhà thuốc** trực tiếp từ `HospitalPrinter.exe` sau khi đã thu tiền và đóng form, để in lại phiếu thu có **mã tra cứu HĐĐT** (như `PF6XP37WCU`) hoặc lập HĐĐT mà không phải mở `Fees.exe` độc lập.
+  2. **An toàn tuyệt đối chế độ xem/in lại (`ViewOrReprint`):** Không bao giờ tự gọi `btnThuocNT` hay `btnLuu` (kể cả Mode `2` và kể cả khi BN còn toa chưa thu — chỉ hiển thị chú thích nhẹ trên banner), không tự bật popup QR trên máy 1 màn hình, giữ nguyên `100%` nút **`Lập hóa đơn`** cũ (`btnLapHD` / `ctrlbtn.btnWord` → `XFrmVPNhaThuoc`) và hành vi nút **`In`** (`btnIn` / `btnInan`).
+  3. **Mặc định ẩn an toàn:** Ẩn hoàn toàn (`Visible = false`) cả nút lẫn dòng menu khi `V_BanLe_MoVienPhiKhiIn = 0` (Mode `0`) hoặc chạy chế độ **Khoa Dược**; **`Fees.exe` độc lập** giữ nguyên `100%` SQL và thao tác tìm kiếm tự do.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** (không tạo/sửa bảng, cột, index hay tham số mới — tái dùng `V_BanLe_MoVienPhiKhiIn` sẵn có; tương thích PostgreSQL `9.4+`).
+- **Bảng phiên bản tương thích (DAG 6 repo):**
+
+| Tầng | Module | Tập tin | Phiên bản cũ | Phiên bản mới |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | `OTH.XForms` | `OTH.XForms.dll` | `1.26.1231.2` | **`1.26.1231.3`** |
+| 2 | `HosFees` | `HosFees.dll` | `3.26.1231.1` | **`3.26.1231.2`** |
+| 3 | `Fees` | `Fees.exe` | `3.26.1231.2` | **`3.26.1231.3`** |
+| 4 | `HosPrinter.BangKe` | `HosPrinter.BangKe.dll` | `3.26.1230.1` | **`3.26.1231.0`** |
+| 5 | `HosPrinter` | `HosPrinter.dll` | `3.26.1231.1` | **`3.26.1231.2`** |
+| 6 | `Printer` | `HospitalPrinter.exe` | `3.26.1231.5` | **`3.26.1231.6`** |
+
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Mo-form-Vien-phi-khi-nhan-In-Nha-thuoc-YEUCAU-1167)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Fees] Đóng gói phát hành đồng bộ `Fees.exe v.3.26.1231.3` cùng `OTH.XForms.dll v.1.26.1231.3` và `HosFees.dll v.3.26.1231.2`: hỗ trợ mở lại màn hình Thu phí nhà thuốc an toàn ở chế độ `ViewOrReprint` (`Status.Xem`, tự chọn phiếu thu `nhathuoc = 1`, `0` auto-save, `0` auto-popup QR); giữ nguyên 100% chế độ `Fees.exe` độc lập (`PA 2` · `YEUCAU#1167#issuecomment-75458`).
+- 🐛: Khắc phục bất tiện không thể mở lại màn hình Thu phí nhà thuốc từ Printer sau khi đã lập phiếu thu và đóng form (để in lại phiếu thu có mã tra cứu HĐĐT hoặc lập HĐĐT); chặn triệt để nguy cơ tự lưu trùng ở Mode `2` và auto-popup QR khi mở ở chế độ `ViewOrReprint`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1167
+- ☑: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/933
+- 📗: `Zero-DDL 100%` (PostgreSQL `9.4+`). Kiểm chứng `EXPLAIN (ANALYZE, BUFFERS)` đạt `0 Seq Scan` (`pshdxn_idx3` `1.062 ms`, `idx_thuchi_mabn_makb` `0.251 ms`, `psdangky_idx1` `0.053 ms`/`0.042 ms`); live SQL trace xác nhận `0` truy vấn `current.thuchi` khi cuộn/chuyển dòng lưới (`0` N+1).
+- 📕: Đã review độc lập chỉ-đọc (`0 P0 / 0 P1`), MSBuild Release `6/6` project `0` lỗi, Unit Tests `15/15 PASS`, kiểm chứng E2E WinForms `6` kịch bản trên `tmp_repro_yc1167_reopen_407` (`eInvoiceMode="block"`, `0% PII`, `11/11` ảnh S3 `HTTP 200`):
+
+![Đối chiếu TRƯỚC / SAU sửa — Nút Thu phí / In PT & mở lại đúng phiếu thu NB7.00007/12 (YEUCAU#1167 PA 2)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311418-1556_compare_before_after_yc1167_407.png)
+
+![Case 1 (TRƯỚC sửa v.3.26.1231.4): FrmInPhieuKCB không có nút mở lại Thu phí nhà thuốc khi đã thu](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1544_case1_before_frminphieukcb.png)
+
+![Case 2A (SAU sửa Mode 1): Nút Thu phí / In PT tại (20,12) & dòng menu Mở Thu phí nhà thuốc (In PT / HĐĐT)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1545_case2_after_frminphieukcb.png)
+
+![Case 2B (SAU sửa Mode 1): FrmCPhiBenhNhan khóa 1/1 BN, tự chọn đúng NB7.00007/12 (nhathuoc=1), 0 auto-QR popup](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1547_case2_after_frmcphibenhnhan.png)
+
+![Case 3A (SAU sửa FrmXKXuatBL): Nút Mở Thu phí / In PT & HĐĐT đặt gọn tại vị trí qrStatus ẩn](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1550_case3_after_frmxkxuatbl.png)
+
+![Case 3B (SAU sửa FrmXKXuatBL): Mở lại focus đúng phiếu thu bán lẻ NB7.00003/12 qua ExistingSoCtVp](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1549_case3_after_xbl_frmcphibenhnhan.png)
+
+![Case 4 (Biên Mode 2 đã thu): Mở lại an toàn ở Status.Xem, COUNT(thuchi) không đổi, 0 auto-save, 0 auto-QR popup](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1551_case4_mode2_reopen.png)
+
+![Case 5A (Biên hỗn hợp Mode 2): Đã có PT + còn toa mới chưa thu — giữ Status.Xem, banner nhắc nhẹ, Thuốc NT sáng](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612311419-1552_case5_mixed_view_banner.png)
+
+![Case 5B (Biên hỗn hợp sau thu thêm): Bấm Thuốc NT → Lưu → đóng form đồng bộ dathu=1 trên FrmInPhieuKCB](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612311419-1553_case5_mixed_after_collect.png)
+
+![Case 6A (Hồi quy Mode 0): Ẩn hoàn toàn nút Thu phí / In PT & dòng menu mới, giữ nguyên btnLapHD](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612311419-1554_case6a_mode0_frminphieukcb.png)
+
+![Case 6C (Hồi quy Fees.exe độc lập): Mở tự do nhiều BN, giữ nguyên 100% SQL và hành vi gốc](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612311419-1555_case6c_fees_standalone.png)
+
 ## [v.3.26.1231.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612312-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612312-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FFeesexe%2F32612312-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Fees (viện phí): phát hành cùng `DH.ChuKySo.dll` 24.26.1231.0 - khung chữ ký Viettel MySign trên phiếu hiện theo cấu hình của đơn vị: ảnh chữ ký nhân viên (bên trái, bên phải hoặc phía trên), người ký, chức danh, ngày ký, viền, dấu tích.
 - 🐛: Ký PDF 1 người bằng Viettel MySign không kèm metadata nay ghi đúng mã nhân viên của người ký.
